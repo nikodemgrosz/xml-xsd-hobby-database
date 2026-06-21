@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moje_hobby xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="InfNst_NikodemGrosz210881.xsd">
+
+    <motoryzacja>
+        <samochod id="auto1" kraj="Niemcy">
+            <dane_ogolne>
+                <marka>Mercedes-Benz</marka>
+                <model>C-Class 63 AMG</model>
+                <rocznik>2011</rocznik>
+                <skrzynia_biegow>Automat</skrzynia_biegow>
+            </dane_ogolne>
+            <silnik typ="spalinowy">
+                <pojemnosc jednostka="cm3">6208</pojemnosc>
+                <moc jednostka="KM">457</moc>
+                <moment_obrotowy jednostka="Nm">600</moment_obrotowy>
+            </silnik>
+            <link href="https://www.mercedes-benz.pl" />
+        </samochod>
+
+        <samochod id="auto2" kraj="Niemcy">
+            <dane_ogolne>
+                <marka>Volkswagen</marka>
+                <model>Golf 7R</model>
+                <rocznik>2015</rocznik>
+                <skrzynia_biegow>Automat</skrzynia_biegow>
+            </dane_ogolne>
+            <silnik typ="spalinowy">
+                <pojemnosc jednostka="cm3">1984</pojemnosc>
+                <moc jednostka="KM">300</moc>
+                <moment_obrotowy jednostka="Nm">380</moment_obrotowy>
+            </silnik>
+        </samochod>
+
+        <samochod id="auto3" kraj="Niemcy">
+            <dane_ogolne>
+                <marka>BMW</marka>
+                <model>M3 Competition</model>
+                <rocznik>2024</rocznik>
+                <skrzynia_biegow>Automat</skrzynia_biegow>
+            </dane_ogolne>
+            <silnik typ="spalinowy">
+                <pojemnosc jednostka="cm3">2993</pojemnosc>
+                <moc jednostka="KM">510</moc>
+                <moment_obrotowy jednostka="Nm">650</moment_obrotowy>
+            </silnik>
+            <link
+                href="https://www.bmw-m.com/en/topics/magazine-article/bmw-m3-competition-sedan.html" />
+        </samochod>
+
+        <samochod id="auto4" kraj="USA">
+            <dane_ogolne>
+                <marka>Dodge</marka>
+                <model>Challenger Hellcat</model>
+                <rocznik>2021</rocznik>
+                <skrzynia_biegow>Automat</skrzynia_biegow>
+            </dane_ogolne>
+            <silnik typ="spalinowy">
+                <pojemnosc jednostka="cm3">6166</pojemnosc>
+                <moc jednostka="KM">807</moc>
+                <moment_obrotowy jednostka="Nm">958</moment_obrotowy>
+            </silnik>
+            <zdjecie src="hellcat.jpg" />
+        </samochod>
+
+        <samochod id="auto5" kraj="Japonia">
+            <dane_ogolne>
+                <marka>Honda</marka>
+                <model>Civic Type R</model>
+                <rocznik>2023</rocznik>
+                <skrzynia_biegow>Manual</skrzynia_biegow>
+            </dane_ogolne>
+            <silnik typ="spalinowy">
+                <pojemnosc jednostka="cm3">1996</pojemnosc>
+                <moc jednostka="KM">329</moc>
+                <moment_obrotowy jednostka="Nm">420</moment_obrotowy>
+            </silnik>
+        </samochod>
+
+        <samochod id="auto6" kraj="Francja">
+            <dane_ogolne>
+                <marka>Bugatti</marka>
+                <model>Veyron</model>
+                <rocznik>2005</rocznik>
+                <skrzynia_biegow>Automat</skrzynia_biegow>
+            </dane_ogolne>
+            <silnik typ="spalinowy">
+                <pojemnosc jednostka="cm3">7993</pojemnosc>
+                <moc jednostka="KM">1001</moc>
+                <moment_obrotowy jednostka="Nm">1250</moment_obrotowy>
+            </silnik>
+        </samochod>
+
+        <samochod id="auto7" kraj="Wlochy">
+            <dane_ogolne>
+                <marka>Lamborghini</marka>
+                <model>Aventador</model>
+                <rocznik>2011</rocznik>
+                <skrzynia_biegow>Automat</skrzynia_biegow>
+            </dane_ogolne>
+            <silnik typ="spalinowy">
+                <pojemnosc jednostka="cm3">6498</pojemnosc>
+                <moc jednostka="KM">700</moc>
+                <moment_obrotowy jednostka="Nm">690</moment_obrotowy>
+            </silnik>
+        </samochod>
+    </motoryzacja>
+
+    <muzyka>
+        <utwor id="muz1">
+            <wykonawca>White 2115</wykonawca>
+            <tytul>Rockstar</tytul>
+            <gatunek>Hip-hop</gatunek>
+            <rok_wydania>2018</rok_wydania>
+        </utwor>
+
+        <utwor id="muz2">
+            <zespol>Roxette</zespol>
+            <tytul>How Do You Do!</tytul>
+            <gatunek>Rock</gatunek>
+            <rok_wydania>1992</rok_wydania>
+        </utwor>
+
+        <utwor id="muz3">
+            <zespol>NCS Release</zespol>
+            <tytul>Elektroniczne brzmienia</tytul>
+            <gatunek>Elektroniczna</gatunek>
+            <rok_wydania>2011</rok_wydania>
+            <zdjecie src="ncs.png" />
+            <link href="https://ncsmusic.com" />
+        </utwor>
+
+        <utwor id="muz4">
+            <wykonawca>Miles Davis</wykonawca>
+            <tytul>Kind of Blue</tytul>
+            <gatunek>Jazz</gatunek>
+            <rok_wydania>1959</rok_wydania>
+        </utwor>
+
+        <utwor id="muz5">
+            <wykonawca>Michael Jackson</wykonawca>
+            <tytul>Billie Jean</tytul>
+            <gatunek>Pop</gatunek>
+            <rok_wydania>1982</rok_wydania>
+        </utwor>
+
+        <utwor id="muz6">
+            <wykonawca>Avi</wykonawca>
+            <tytul>Miłość</tytul>
+            <gatunek>Hip-hop</gatunek>
+            <rok_wydania>2023</rok_wydania>
+        </utwor>
+    </muzyka>
+
+    <podroze>
+        <wycieczka id="pod1" rok="2017">
+            <miejsce>Islandia</miejsce>
+            <region>Okolice dolne (Reykjavik)</region>
+            <pogoda>wiatr deszcz</pogoda>
+            <opis_miejsca>Podczas wyjazdu widziałem niesamowite <atrakcja>wodospady</atrakcja>, buchające <atrakcja>gejzery</atrakcja>,
+                potężne <atrakcja>klify</atrakcja> oraz wieczne <atrakcja>lodowce</atrakcja>.</opis_miejsca>
+            <zdjecie src="islandia.jpg" />
+        </wycieczka>
+
+        <wycieczka id="pod2" rok="2020">
+            <miejsce>Norwegia</miejsce>
+            <region>Okolice Stavanger</region>
+            <pogoda>chmury deszcz</pogoda>
+            <opis_miejsca>W okolicach Stavanger podziwiałem wysokie <atrakcja>góry</atrakcja>, spadające <atrakcja>wodospady</atrakcja>
+                oraz słynne <atrakcja>kamienne klify</atrakcja> .</opis_miejsca>
+        </wycieczka>
+
+        <wycieczka id="pod3" rok="2019">
+            <miejsce>Słowacja</miejsce>
+            <region>Tatry</region>
+            <pogoda>slonce chmury</pogoda>
+            <opis_miejsca>Głównym punktem programu były wysokie <atrakcja>góry</atrakcja> oraz ciemne <atrakcja>jaskinie</atrakcja>
+                .</opis_miejsca>
+        </wycieczka>
+
+        <wycieczka id="pod4" rok="2017">
+            <miejsce>Dania</miejsce>
+            <region>Kopenhaga</region>
+            <pogoda>slonce wiatr</pogoda>
+            <opis_miejsca>Cały czas poświęciłem na zwiedzanie miasta i oglądałem liczne <atrakcja>
+                zabytki</atrakcja>
+                .</opis_miejsca>
+        </wycieczka>
+
+        <wycieczka id="pod5" rok="2025">
+            <miejsce>Hiszpania</miejsce>
+            <region>Alicante</region>
+            <pogoda>slonce wiatr</pogoda>
+            <opis_miejsca>W Alicante zwiedziłem <atrakcja>zamek</atrakcja>, odpocząłem na szerokiej <atrakcja>
+                plaży</atrakcja>,
+                zobaczyłem piękne <atrakcja>wodospady</atrakcja> oraz zorganizowałem <atrakcja>wycieczki w góry</atrakcja>.</opis_miejsca>
+            <zdjecie src="alicante.jpg" />
+            <link href="https://pl.wikipedia.org/wiki/Alicante" />
+        </wycieczka>
+
+        <wycieczka id="pod6" rok="nieznany">
+            <miejsce>Niemcy</miejsce>
+            <region>Hamburg</region>
+            <pogoda>chmury wiatr</pogoda>
+            <opis_miejsca>Głównym celem wyjazdu było intensywne <atrakcja>zwiedzanie miasta</atrakcja> i okolic.</opis_miejsca>
+        </wycieczka>
+    </podroze>
+
+</moje_hobby>

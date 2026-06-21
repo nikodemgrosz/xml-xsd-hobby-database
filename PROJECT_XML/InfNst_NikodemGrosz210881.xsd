@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:attribute name="id" type="xs:ID" />
+
+    <xs:element name="zdjecie">
+        <xs:complexType>
+            <xs:attribute name="src" type="xs:string" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="link">
+        <xs:complexType>
+            <xs:attribute name="href" type="xs:anyURI" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <xs:group name="Grupa_zdjecieLink">
+        <xs:sequence>
+            <xs:element ref="zdjecie" minOccurs="0" />
+            <xs:element ref="link" minOccurs="0" />
+        </xs:sequence>
+    </xs:group>
+
+    <xs:simpleType name="Typ_kraj">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Niemcy" />
+            <xs:enumeration value="USA" />
+            <xs:enumeration value="Francja" />
+            <xs:enumeration value="Japonia" />
+            <xs:enumeration value="Wlochy" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="typ_mocy">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="50" />
+            <xs:maxInclusive value="1500" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="typ_pojemnosci">
+        <xs:restriction base="xs:integer">
+            <xs:minExclusive value="500" />
+            <xs:maxExclusive value="10000" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="rozne_pogody">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="slonce" />
+            <xs:enumeration value="deszcz" />
+            <xs:enumeration value="wiatr" />
+            <xs:enumeration value="snieg" />
+            <xs:enumeration value="chmury" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="typ_listyPogody">
+        <xs:restriction>
+            <xs:simpleType>
+                <xs:list itemType="rozne_pogody" />
+            </xs:simpleType>
+            <xs:length value="2" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="typ_rokBezNazwy">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="nieznany" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="typ_laczenieRokow">
+        <xs:union memberTypes="xs:gYear typ_rokBezNazwy" />
+    </xs:simpleType>
+
+    <xs:complexType name="typ_silnikStandardowy">
+        <xs:sequence>
+            <xs:element name="pojemnosc">
+                <xs:complexType>
+                    <xs:simpleContent>
+                        <xs:extension base="typ_pojemnosci">
+                            <xs:attribute name="jednostka">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="cm3" />
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:attribute>
+                        </xs:extension>
+                    </xs:simpleContent>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="moc">
+                <xs:complexType>
+                    <xs:simpleContent>
+                        <xs:extension base="typ_mocy">
+                            <xs:attribute name="jednostka">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="KM" />
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:attribute>
+                        </xs:extension>
+                    </xs:simpleContent>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="typ" type="xs:string" />
+    </xs:complexType>
+
+    <xs:complexType name="typ_dodatkoweExtension">
+        <xs:complexContent>
+            <xs:extension base="typ_silnikStandardowy">
+                <xs:sequence>
+                    <xs:element name="moment_obrotowy">
+                        <xs:complexType>
+                            <xs:simpleContent>
+                                <xs:extension base="xs:integer">
+                                    <xs:attribute name="jednostka" type="xs:string" fixed="Nm" />
+                                </xs:extension>
+                            </xs:simpleContent>
+                        </xs:complexType>
+                    </xs:element>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="typ_samochod">
+        <xs:sequence>
+            <xs:element name="dane_ogolne">
+                <xs:complexType>
+                    <xs:all>
+                        <xs:element name="marka" type="xs:string" />
+                        <xs:element name="model" type="xs:string" />
+                        <xs:element name="rocznik">
+                            <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                    <xs:pattern value="[1-2][0-9]{3}" />
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:element>
+                        <xs:element name="skrzynia_biegow">
+                            <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                    <xs:enumeration value="Automat" />
+                                    <xs:enumeration value="Manual" />
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:element>
+                    </xs:all>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="silnik" type="typ_dodatkoweExtension" />
+            <xs:group ref="Grupa_zdjecieLink" minOccurs="0" />
+        </xs:sequence>
+        <xs:attribute ref="id" use="required" />
+        <xs:attribute name="kraj" type="Typ_kraj" use="required" />
+    </xs:complexType>
+
+    <xs:complexType name="Typ_motoryzacja">
+        <xs:sequence>
+            <xs:element name="samochod" type="typ_samochod" maxOccurs="unbounded" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Typ_muzyka">
+        <xs:sequence>
+            <xs:element name="utwor" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:choice>
+                            <xs:element name="wykonawca" type="xs:string" />
+                            <xs:element name="zespol" type="xs:string" />
+                        </xs:choice>
+                        <xs:element name="tytul" type="xs:string" />
+                        <xs:element name="gatunek">
+                            <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                    <xs:minLength value="2" />
+                                    <xs:maxLength value="30" />
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:element>
+                        <xs:element name="rok_wydania" type="xs:gYear" />
+                        <xs:group ref="Grupa_zdjecieLink" minOccurs="0" />
+                    </xs:sequence>
+                    <xs:attribute ref="id" use="required" />
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Typ_podroze">
+        <xs:sequence>
+            <xs:element name="wycieczka" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="miejsce" type="xs:string" />
+                        <xs:element name="region" type="xs:string" />
+                        <xs:element name="pogoda" type="typ_listyPogody" />
+                        <xs:element name="opis_miejsca">
+                            <xs:complexType mixed="true">
+                                <xs:sequence>
+                                    <xs:element name="atrakcja" type="xs:string" minOccurs="0"
+                                        maxOccurs="unbounded" />
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:group ref="Grupa_zdjecieLink" minOccurs="0" />
+                    </xs:sequence>
+                    <xs:attribute ref="id" use="required" />
+                    <xs:attribute name="rok" type="typ_laczenieRokow" use="required" />
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="moje_hobby">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="motoryzacja" type="Typ_motoryzacja" />
+                <xs:element name="muzyka" type="Typ_muzyka" />
+                <xs:element name="podroze" type="Typ_podroze" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
